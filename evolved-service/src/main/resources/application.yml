@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: evolve
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/evolve
+    username: root
+    password: root
+  servlet:
+    multipart:
+      max-file-size: 10MB
+  elasticsearch:
+    uris: http://127.0.0.1:9200
+    username: elastic
+    password: fpD7gYt=*lz7Aa32yBD1
+#  redis:
+#    database: 1
+#    host: localhost
+#    port: 6379
+#    timeout: 5000
+#    password: 123456
+
+server:
+  address: 0.0.0.0
+  port: 8081
+  servlet:
+    context-path: /evolve
+    # cookie 30 
+    session:
+      cookie:
+        max-age: 604800
+    encoding:
+      charset: utf-8
+      enabled: true
+      force: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml
+springdoc:
+  swagger-ui:
+    path: /static/swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.benin.evolved
+  default-flat-param-object: true
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+web:
+  uploadPath: D:\\Program\\evolved\\res\\
+  filePath: http://192.168.3.246:8081/evolve
+ip2region:
+  db:
+    path: D:\\Program\\evolved\\res\\ip2region.xdb
